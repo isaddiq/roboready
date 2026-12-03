@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboReady: Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; max-width: 46rem;
+         margin: 0 auto; padding: 2.5rem 1.25rem 4rem; color: #1f2937; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e5e7eb; background: #111827; } a { color: #93c5fd; } }
+  h1 { font-size: 1.9rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.15rem; margin: 2.2rem 0 .5rem; }
+  .meta { color: #6b7280; margin: 0 0 2rem; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.25rem; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  code { font: .92em Consolas, monospace; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+<h1>RoboReady: Privacy Policy</h1>
+<p class="meta">Version 1.2, last reviewed 26 November 2026. Publisher: Saddiq Ur Rehman.</p>
+
+<h2>Summary</h2>
+<p>RoboReady, an add-in for Autodesk Revit, analyses your Revit model on your own computer. Your model, its
+geometry and the analysis results never leave your machine unless you export them yourself.</p>
+<p>The only network connection the add-in makes is a license check with the Autodesk App Store, once per Revit
+session. It sends two identifiers and nothing else. There is no telemetry, usage analytics, crash reporting,
+advertising or update check.</p>
+
+<h2>The license check</h2>
+<dl>
+  <dt>What is sent</dt>
+  <dd>Your Autodesk user ID, an internal identifier that Revit provides for the account you are signed in with
+      (it is not your name, e-mail address or password), and the RoboReady app ID.</dd>
+  <dt>To whom</dt>
+  <dd>Autodesk, Inc., at <code>https://apps.autodesk.com</code>, over HTTPS.</dd>
+  <dt>When</dt>
+  <dd>Once when Revit starts (in the background), and again only when you click "Check again" in the License
+      window.</dd>
+  <dt>Why</dt>
+  <dd>To confirm that the signed-in Autodesk account has bought or subscribed to RoboReady.</dd>
+  <dt>What is kept</dt>
+  <dd>The date of the last successful check and a one-way hash of the user ID, in
+      <code>%AppData%\RoboReady\license.json</code>, so the add-in can keep working offline for a limited
+      time.</dd>
+</dl>
+<p>Autodesk's handling of this request is covered by
+<a href="https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement">Autodesk's own privacy
+statement</a>.</p>
+<p>Builds of RoboReady that are not distributed through the Autodesk App Store (developer builds) make no
+network connections at all.</p>
+
+<h2>What the add-in reads</h2>
+<p>Only what it needs to perform the analysis you ask for:</p>
+<ul>
+  <li>The currently open Revit model: levels, rooms, walls, doors, stairs, ramps, elevators, floors, columns,
+      furniture and MEP elements, with their geometry and parameters.</li>
+  <li>An IFC file, if you use Import IFC and select one.</li>
+  <li>A robot execution log (CSV or JSON), if you use Import Robot Log and select one.</li>
+  <li>Its own settings, robot profiles and license state, from the locations listed below.</li>
+</ul>
+<p>It does not read files outside the model you have open and the files you explicitly select.</p>
+
+<h2>What the add-in writes, and where</h2>
+<dl>
+  <dt><code>%AppData%\RoboReady\</code></dt>
+  <dd>Settings, robot profiles, saved routes, license state and daily log files. Per-user; no administrator
+      rights needed.</dd>
+  <dt>Folders you choose</dt>
+  <dd>The packages, reports and datasets you asked for in an export dialog.</dd>
+  <dt><code>%Temp%</code></dt>
+  <dd>Short-lived intermediates during an export, removed when it finishes.</dd>
+</dl>
+<p>Log files are plain text, are kept for 30 days and are then deleted automatically. They record what the
+add-in did and any errors, including Revit element IDs and level and room names from your model. They never
+leave your machine unless you send them to someone yourself.</p>
+<p>The Export Diagnostics tool produces a .zip for support requests. It excludes raw geometry and waypoint
+arrays, but it does include level and room names and the analysis results. Review it before sending it to
+anyone.</p>
+
+<h2>Your Revit model</h2>
+<p>The analysis commands (Prepare Model, Create Map, Find Path, Accessibility Audit, Compliance Report and the
+exports) only read your model.</p>
+<p>Simulate is the exception. To animate the robot it creates a dedicated 3D view named "RoboReady Simulation"
+and temporary DirectShape elements for the robot body, the planned path and swinging door leaves, and it moves
+that view's camera while playing. Every change is made inside a named Revit transaction ("RoboReady ..."), so
+it can be undone. Stop removes the robot, path and door shapes and offers to delete the simulation view. None
+of these elements are created in your other views, and existing model elements are never edited or
+deleted.</p>
+<p>The occupancy and navigation-graph overlays are drawn with DirectContext3D, which draws to the screen without
+adding anything to the document.</p>
+
+<h2>Third-party components</h2>
+<p>The bundled open-source libraries (listed in <code>THIRD-PARTY-NOTICES.txt</code>, installed with the
+add-in) are not configured to access the network in this product.</p>
+
+<h2>Children</h2>
+<p>RoboReady is a professional engineering tool and is not directed at children.</p>
+
+<h2>Changes to this policy</h2>
+<p>If a future version sends any other data anywhere, this policy will be updated before that version ships,
+and the feature will require your explicit consent.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:saddiq.r.97@gmail.com">saddiq.r.97@gmail.com</a></p>
+</body>
+</html>
